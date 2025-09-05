@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CS-Advanced — Shooter Demo</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="ui">
+    <header class="hud">
+      <div class="left">
+        <div class="team">Jogador</div>
+        <div class="hp">HP: <span id="hp">100</span></div>
+      </div>
+      <div class="center">
+        <div id="ammo">30 / 90</div>
+      </div>
+      <div class="right">
+        <div id="modeToggle">Modo: <select id="selMode"><option value="topdown" selected>Top-down</option><option value="fp">1ª Pessoa (raycast)</option></select></div>
+      </div>
+    </header>
+
+    <main class="game-wrap">
+      <canvas id="game" width="1280" height="720" aria-label="Campo de batalha"></canvas>
+
+      <div class="controls">
+        <div>WASD - mover · Shift - correr · R - recarregar · Mouse - mirar/atirar · 1/2 troca arma · Mudar modo (select)</div>
+      </div>
+    </main>
+
+    <footer class="footer">CS-Advanced — Demo educacional. Pressione H para ajuda.</footer>
+  </div>
+
+  <div id="overlayStart" class="overlay visible">
+    <div class="panel">
+      <h1>CS-Advanced</h1>
+      <p>Demo com balística aprimorada, objetos de cobertura, sons, HUD e um modo experimental em primeira pessoa (raycasting).</p>
+      <div class="row">
+        <label>Mapa
+          <select id="selMap"><option value="arena">Arena</option><option value="warehouse">Warehouse</option></select>
+        </label>
+        <label>Dificuldade
+          <select id="selAI"><option value="easy">Fácil</option><option value="normal" selected>Normal</option><option value="hard">Difícil</option></select>
+        </label>
+      </div>
+      <button id="btnStart" class="btn">Iniciar Partida</button>
+    </div>
+  </div>
+
+  <div id="overlayEnd" class="overlay">
+    <div class="panel">
+      <h2>Fim de Partida</h2>
+      <p id="resultText"></p>
+      <button id="btnRestart" class="btn">Reiniciar</button>
+    </div>
+  </div>
+
+  <div id="overlayHelp" class="overlay">
+    <div class="panel">
+      <h2>Ajuda</h2>
+      <ul style="text-align:left;">
+        <li>Top-down: controle WASD, mouse para mirar, clique para atirar.</li>
+        <li>FP (raycast): setas/WASD + mouse, clique para atirar — modo experimental.</li>
+        <li>Recarregar: R. Trocar arma: 1 / 2. Correr: Shift.</li>
+        <li>Cobertura: caixas no mapa bloqueiam bala (top-down) e bloqueiam visão no raycast.</li>
+      </ul>
+      <button id="btnCloseHelp" class="btn">Fechar</button>
+    </div>
+  </div>
+
+  <script type="module" src="js/game.js"></script>
+</body>
+</html>
